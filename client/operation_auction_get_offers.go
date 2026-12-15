@@ -38,14 +38,42 @@ func (op operationAuctionGetOffersResponse) Process(state *albionState) {
 		return
 	}
 
+	orders := parseMarketOrders(op.MarketOrders, state.LocationId)
+
+	if len(orders) < 1 {
+		return
+	}
+
+	// A response that decoded into real orders is live proof market data
+	// isn't encrypted right now.
+	dashboard.SetEncryptionStatus(dashboard.EncryptionClear)
+
+	upload := lib.MarketUpload{
+		Orders: orders,
+	}
+
+	identifier, _ := uuid.NewV4()
+	log.Infof("Sending %d live market sell orders to ingest (Identifier: %s)", len(orders), identifier)
+	sendMsgToPublicUploaders(upload, lib.NatsMarketOrdersIngest, state, identifier.String(), len(orders))
+}
+
+// parseMarketOrders converts the raw JSON market orders of an
+// AuctionGetOffers response into MarketOrders. If any entry isn't valid
+// JSON, the whole response is dropped: every response carrying a string
+// array is routed here regardless of its real operation (see
+// listener.onResponse), so a non-JSON entry means this likely isn't
+// market data at all and none of it should be uploaded.
+func parseMarketOrders(rawOrders []string, locationID string) []*lib.MarketOrder {
 	var orders []*lib.MarketOrder
 
-	for _, v := range op.MarketOrders {
+	for _, v := range rawOrders {
 		// Unmarshal market order data to map
 		var marketOrder map[string]interface{}
 		err2 := json.Unmarshal([]byte(v), &marketOrder)
 		if err2 != nil {
-			log.Fatal(err2)
+			log.Errorf("Ignoring response of %d market orders, an entry is not valid JSON: %v", len(rawOrders), err2)
+			log.Debugf("Invalid market order starts with: %.40q", v)
+			return nil
 		}
 
 		// Pull the location
@@ -74,25 +102,11 @@ func (op operationAuctionGetOffersResponse) Process(state *albionState) {
 		// Set the location only if its string(nil). Smugglers Dens pull locations directly from the market data (above)
 		// while the orignal cities have a null location ID and is pulled from the client state.
 		if order.LocationID == "" {
-			order.LocationID = state.LocationId
+			order.LocationID = locationID
 		}
 
 		orders = append(orders, order)
 	}
 
-	if len(orders) < 1 {
-		return
-	}
-
-	// A response that decoded into real orders is live proof market data
-	// isn't encrypted right now.
-	dashboard.SetEncryptionStatus(dashboard.EncryptionClear)
-
-	upload := lib.MarketUpload{
-		Orders: orders,
-	}
-
-	identifier, _ := uuid.NewV4()
-	log.Infof("Sending %d live market sell orders to ingest (Identifier: %s)", len(orders), identifier)
-	sendMsgToPublicUploaders(upload, lib.NatsMarketOrdersIngest, state, identifier.String(), len(orders))
+	return orders
 }

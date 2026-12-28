@@ -15,7 +15,7 @@ UI displays. It has no dependency on Wails - it's a plain state-holder
 package that the rest of the client calls into:
 
 - `status.go` - `Status` struct (version, update-available, capture
-  running/error, server ID, ingest URL, driver warning) plus
+  running/error, server ID, ingest URL, driver warning, player name) plus
   `SetVersionInfo`/`SetCaptureRunning`/etc. setters. Every setter
   follows the same pattern: lock, compute the new value, compare to the
   old one, unlock, and only invoke the registered `OnStatusChange`
@@ -47,8 +47,9 @@ Svelte 5 (runes), Vite. Structure:
 - `App.svelte` - top-level layout, owns the design token CSS variables
   (`--bg`, `--blue`, `--font-display`, etc. in its `<style>` block).
   Reuse these tokens for anything new; don't invent colors ad hoc.
-- `lib/Sidebar.svelte` - left column: status badge, Server/Version
-  fields, resizable width (drag handle, persisted to `localStorage`),
+- `lib/Sidebar.svelte` - left column: status pills (capture,
+  encryption, player - green when good, red when there's a problem or
+  the player isn't known yet), Server/Version fields, resizable width (drag handle, persisted to `localStorage`),
   the driver-warning banner (see windows-capture-pcap.md), counters
   underneath.
 - `lib/CountersPanel.svelte` - the counters, as a vertical label/value

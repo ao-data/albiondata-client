@@ -52,6 +52,7 @@
     DriverWarning: '',
     DriverHelpURL: '',
     EncryptionStatus: '',
+    PlayerName: '',
   });
 
   DashboardService.GetStatus().then((s) => (status = s));
@@ -114,6 +115,15 @@
       >
         <span class="lantern"><span class="glow"></span></span>
         {encryptionLabel}
+      </span>
+
+      <span
+        class="status-pill"
+        class:clear={status.PlayerName}
+        class:unknown={!status.PlayerName}
+      >
+        <span class="lantern"><span class="glow"></span></span>
+        Player: {status.PlayerName || 'unknown'}
       </span>
     </div>
 
@@ -262,18 +272,16 @@
     background: currentColor;
     opacity: 0;
   }
-  .status-pill.running {
-    background: var(--blue-soft);
-    color: var(--blue-bright);
-  }
   .status-pill.running .glow {
     animation: breathe 2.4s ease-in-out infinite;
   }
   .status-pill.error,
-  .status-pill.encrypted {
+  .status-pill.encrypted,
+  .status-pill.unknown {
     background: var(--ember-soft);
     color: var(--ember);
   }
+  .status-pill.running,
   .status-pill.clear {
     background: var(--moss-soft);
     color: var(--moss);

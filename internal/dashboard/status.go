@@ -21,6 +21,9 @@ type Status struct {
 	// decoded normally). See client/albion_state.go's
 	// ShouldNotifyMarketDataEncrypted for how "encrypted" is decided.
 	EncryptionStatus string
+	// PlayerName is the logged-in character's name, or "" until a join
+	// packet has told us who is playing.
+	PlayerName string
 }
 
 var (
@@ -177,6 +180,23 @@ func SetEncryptionStatus(encryptionStatus string) {
 	statusMu.Lock()
 	next := status
 	next.EncryptionStatus = encryptionStatus
+	changed := next != status
+	if changed {
+		status = next
+	}
+	emit := statusEmit
+	statusMu.Unlock()
+
+	if changed && emit != nil {
+		emit(next)
+	}
+}
+
+// SetPlayerName records which character is playing.
+func SetPlayerName(name string) {
+	statusMu.Lock()
+	next := status
+	next.PlayerName = name
 	changed := next != status
 	if changed {
 		status = next

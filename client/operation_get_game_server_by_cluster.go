@@ -1,6 +1,7 @@
 package client
 
 import (
+	"github.com/ao-data/albiondata-client/internal/locations"
 	"github.com/ao-data/albiondata-client/log"
 )
 
@@ -15,7 +16,7 @@ func (op operationGetGameServerByCluster) Process(state *albionState) {
 		return
 	}
 	if state.LocationId != location {
-		log.Infof("(operationGetGameServerByCluster) Updating player location to %v.", location)
+		log.Infof("(operationGetGameServerByCluster) Updating player location to %v.", locations.Describe(location))
 		state.LocationId = location
 	}
 }

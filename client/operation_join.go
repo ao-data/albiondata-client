@@ -1,6 +1,8 @@
 package client
 
 import (
+	"github.com/ao-data/albiondata-client/internal/dashboard"
+	"github.com/ao-data/albiondata-client/internal/locations"
 	"github.com/ao-data/albiondata-client/lib"
 	"github.com/ao-data/albiondata-client/log"
 )
@@ -25,19 +27,27 @@ func (op operationJoinResponse) Process(state *albionState) {
 
 	location := normalizeLocationID(op.Location)
 	if location != "" {
-		log.Infof("Updating player location to %v.", location)
+		log.Infof("Updating player location to %v.", locations.Describe(location))
 		state.LocationId = location
 	} else {
 		log.Debugf("Ignoring implausible join location value: %q", op.Location)
 	}
 
-	if state.CharacterId != op.CharacterID {
-		log.Infof("Updating player ID to %v.", op.CharacterID)
+	// decodeResponse also treats unrecognised responses that contain a
+	// location as a join. Those carry no player details, so keep the player
+	// we already know instead of blanking it.
+	if op.CharacterID != "" {
+		if state.CharacterId != op.CharacterID {
+			log.Infof("Updating player ID to %v.", op.CharacterID)
+		}
+		state.CharacterId = op.CharacterID
 	}
-	state.CharacterId = op.CharacterID
 
-	if state.CharacterName != op.CharacterName {
-		log.Infof("Updating player to %v.", op.CharacterName)
+	if op.CharacterName != "" {
+		if state.CharacterName != op.CharacterName {
+			log.Infof("Updating player to %v.", op.CharacterName)
+		}
+		state.CharacterName = op.CharacterName
+		dashboard.SetPlayerName(op.CharacterName)
 	}
-	state.CharacterName = op.CharacterName
 }

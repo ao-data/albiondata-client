@@ -1,0 +1,496 @@
+0000-HellDen: Antiquarian's Den
+0000: Thetford
+0004: Swamp Cross
+0005: Camlann
+0006: Bank of Thetford
+0007: Thetford Market
+0008: Morgana's Rest
+0201: Sleetwater Basin
+0202: Chillhag
+0203: Willowsigh Marsh
+0204: Windripple Fen
+0205: Stinkhag
+0206: Dusklight Fen
+0207: Nightcreak Marsh
+0208: Stumprot Swamp
+0209: Dewleaf Fen
+0210: Wispwhisper Marsh
+0211: Spectral Sump
+0212: Bonepool Marsh
+0213: Curlew Fen
+0214: Slimehag
+0215: Murky Fen
+0216: Fog Fen
+0217: Drownhorse Basin
+0218: Slithertail Marsh
+0219: Wanderlure Basin
+0220: Falsestep Marsh
+0221: Darkground Swamp
+0222: Anklesnag Mire
+0223: Dusktree Swamp
+0301: Thetford Portal
+0302: 0302
+0303: 0303
+0304: 0304
+0305: Wetgrave Bog
+0306: Scuttlesink Pools
+0307: Meltwater Bog
+0308: Drownfield Course
+0309: Widemoor Shore
+0310: Drownfield Mire
+0311: Runnelvein Slough
+0312: Widemoor Pool
+0313: Drownfield Fen
+0314: Willowshade Wetlands
+0315: Skullmarsh Lower
+0316: Widemoor Estuary
+0317: Widemoor Delta
+0318: Willowshade Mire
+0319: Willowshade Lake
+0320: Willowshade Icemarsh
+0321: Springsump Basin
+0322: Longfen Marsh
+0323: Mudfoot Sump
+0324: Scuttlesink Mouth
+0325: Meltwater Delta
+0326: Runnelvein Bog
+0327: Widemoor Hills
+0328: Drownfield Wetland
+0329: Drownfield Slough
+0330: Widemoor End
+0331: Willowshade Pools
+0332: Drownfield Rut
+0333: Widemoor Woods
+0334: Widemoor Flats
+0335: Springsump Wetland
+0336: Longfen Arms
+0337: Mudfoot Mounds
+0338: Meltwater Sump
+0339: Wetgrave Swale
+0340: Drownfield Quag
+0341: Runnelvein Sink
+0342: Wetgrave Marsh
+0343: Skullmarsh Upper
+0344: Willowshade Hills
+0345: Willowshade Sink
+0346: Deathwisp Sink
+0347: Deathwisp Bog
+0348: Widemoor Fen
+0349: Sunkenbough Woods
+0350: Twinchannel Narrows
+0351: Springsump Melt
+0352: Longfen Veins
+0353: Scuttlesink Marsh
+0354: Meltwater Channel
+0355: Drownfield Sink
+0356: Black Monastery
+0357: Unhallowed Cloister
+0358: Sunkenbough Spring
+0359: Deathreach Priory
+1000-HellDen: Antiquarian's Den
+1000: Lymhurst
+1001: Bank of Lymhurst
+1002: Lymhurst Market
+1006: Forest Cross
+1007: Inis Mon
+1008: The Lighthouse
+1009: Forgotten Woods
+1010: Mountain Fort
+1011: The Cove
+1012: Merlyn's Rest
+1201: Larchroad
+1202: Russerdell
+1203: Rowanwood
+1204: Oakcopse
+1205: Highbole Glen
+1206: Willow Wood
+1207: Birchcopse
+1208: Redlake
+1209: Longtimber Glen
+1210: Murkweald
+1211: Yew Wood
+1212: Stagbourne
+1213: Wyre Forest
+1214: Hornbeam Wood
+1215: Ferndell
+1216: Flynsdell
+1217: Pinecopse
+1218: Deeproot Wood
+1220: Aspenwood
+1221: Spindlewood
+1222: Owlsong Glen
+1223: Nightbloom Forest
+1246: Cedarcopse
+1301: Lymhurst Portal
+1302: 1302
+1303: 1303
+1304: 1304
+1305: Brambleshore Hinterlands
+1306: Deepwood Dell
+1307: Greenshore Peninsula
+1308: Giantweald Dale
+1309: Timberscar Dell
+1310: Giantweald Copse
+1311: Watchwood Precipice
+1312: Deadpine Forest
+1313: Hightree Steep
+1314: Southgrove Escarp
+1315: Watchwood Grove
+1316: Hightree Lake
+1317: Hightree Dale
+1318: Rivercopse Crossing
+1319: Hightree Strand
+1320: Hightree Glade
+1321: Driftwood Vale
+1322: Hightree Enclave
+1323: Westweald Thicket
+1324: Greenhollow Vale
+1325: Timbertop Dale
+1326: Timberslope Dell
+1327: Deepwood Gorge
+1328: Giantweald Woods
+1329: Watchwood Lakeside
+1330: Watchwood Bluffs
+1331: Giantweald Roots
+1332: Hightree Pass
+1333: Hightree Borderlands
+1334: Driftwood Glen
+1335: Hightree Levee
+1336: Hightree Cliffs
+1337: Southgrove Copse
+1338: Timbertop Wood
+1339: Timberslope Grove
+1340: Deepwood Pines
+1341: Giantweald Edge
+1342: Timberscar Copse
+1343: Deepwood Copse
+1344: Giantweald Glade
+1345: Hightree Isle
+1346: Rivercopse Curve
+1347: Hightree Hillock
+1348: Driftwood Hollow
+1349: Rivercopse Path
+1350: Southgrove Thicket
+1351: Westweald Shore
+1352: Greenhollow Copse
+1353: Timbertop Escarp
+1354: Timberslope Bridge
+1355: Greenshore Bay
+1356: Eye of the Forest
+1357: Eldersleep
+1358: Darkbough Snag
+1359: Rivercopse Fount
+2000-HellDen: Antiquarian's Den
+2000: Bridgewatch
+2002: Steppe Cross
+2003: Bank of Bridgewatch
+2004: Bridgewatch Market
+2009: Astolat
+2201: Kindlegrass Steppe
+2202: Cracked Earth
+2203: Roastcorpse Steppe
+2204: Deadvein Gully
+2205: Shiftshadow Expanse
+2206: Parchthroat Plain
+2207: Drywater Meadow
+2208: Slowtree Plain
+2209: Lazygrass Plain
+2210: Snapshaft Trough
+2211: Smoothfloor Cleft
+2212: Longmarch Meadow
+2213: Steelhide Meadow
+2214: Fractured Ground
+2215: Prospector's Hope
+2216: Dryfield Meadow
+2217: Sandgust Cleft
+2218: Longshadow Plain
+2219: Flatriver Trough
+2220: Redstone Plain
+2221: Flimmerair Steppe
+2222: Goldshimmer Plain
+2301: Bridgewatch Portal
+2302: 2302
+2303: 2303
+2304: 2304
+2305: Northstrand Dunes
+2306: Swiftsands Plain
+2307: Skysand Plateau
+2308: Drybasin Riverbed
+2309: Slakesands Canyon
+2310: Sunfang Ravine
+2311: Thirstwater Steppe
+2312: Sandmount Strand
+2313: Dryvein Riverbed
+2314: Bleachskull Steppe
+2315: Dryvein Cross
+2316: Sunstrand Shoal
+2317: Sunstrand Delta
+2318: Sandmount Esker
+2319: Dryvein Plain
+2320: Farshore Esker
+2321: Sandrift Steppe
+2322: Sandrift Prairie
+2323: Sandrift Coast
+2324: Sandrift Shore
+2325: Farshore Bay
+2326: Northstrand Beach
+2327: Drytop Riverbed
+2328: Drytop Pillars
+2329: Thirstwater Waste
+2330: Sunfang Approach
+2331: Parchsand Cliffs
+2332: Dryvein Steppe
+2333: Bleachskull Desert
+2334: Dryvein Oasis
+2335: Sunstrand Dunes
+2336: Farshore Heath
+2337: Sandrift Expanse
+2338: Farshore Lagoon
+2339: Swiftsands Basin
+2340: Skysand Ridge
+2341: Drybasin Oasis
+2342: Slakesands Mesa
+2343: Sunfang Cliffs
+2344: Sunfang Wasteland
+2345: Dryvein End
+2346: Thirstwater Gully
+2347: Dryvein Confluence
+2348: Sunstrand Quicksands
+2349: Sandmount Desert
+2350: Sandrift Dunes
+2351: Farshore Drylands
+2352: Sandrift Fringe
+2353: Farshore Cape
+2354: Swiftsands Chaparral
+2355: Citadel of Ash
+2356: Wailing Bulwark
+2357: Sunfang Dawn
+2358: Sandmount Ascent
+2359: Parchsand Drought
+2360: Daemonium Keep
+3002: Highland Cross
+3003-HellDen: Antiquarian's Den
+3003: Caerleon
+3004-HellDen: Antiquarian's Den
+3004: Martlock
+3005: Caerleon Market
+3006: Bank of Caerleon
+3007: Bank of Martlock
+3008: Martlock Market
+3010: 3010
+3013-Auction2: Caerleon Market
+3201: Birken Fell
+3202: Mardale
+3203: Lewsdon Hill
+3204: Eldon Hill
+3205: Gutras Hill
+3206: Haytor
+3207: Blackthorn Quarry
+3208: Bowscale Fell
+3209: Brent Knoll
+3210: Mase Knoll
+3211: Saddle Tor
+3212: Croker Hill
+3213: Vixen Tor
+3214: Haldon Tor
+3215: Goffers Knoll
+3216: Kilmar Tor
+3217: Carns Hill
+3218: Brons Hill
+3219: Felniks Hill
+3220: Adrens Hill
+3221: Garrow Fell
+3222: Broken Fell
+3245: Runnel Sink
+3249: Bellever Tor
+3301: Martlock Portal
+3302: 3302
+3303: 3303
+3304: 3304
+3305: Flatrock Cliffs
+3306: Murdergulch Cross
+3307: Murdergulch Gap
+3308: Razorrock Passage
+3309: Braemore Upland
+3310: Razorrock Valley
+3311: Highstone Meadow
+3312: Battlebrae Plain
+3313: Battlebrae Lake
+3314: Stonemouth Northbluff
+3315: Highstone Plains
+3316: Battlebrae Flatland
+3317: Battlebrae Peaks
+3318: Windgrass Border
+3319: Highstone Grassland
+3320: Windgrass Gully
+3321: Windgrass Rill
+3322: Windgrass Precipice
+3323: Gravemound Brim
+3324: Gravemound Hills
+3325: Stonelake Fields
+3326: Shaleheath Hills
+3327: Skylake Bridge
+3328: Flatrock Plateau
+3329: Thunderrock Rapids
+3330: Razorrock Ravine
+3331: Braemore Lowland
+3332: Razorrock Edge
+3333: Windgrass Fields
+3334: Windgrass Coast
+3335: Stonemouth Bay
+3336: Stonelake Hillock
+3337: Gravemound Slope
+3338: Shaleheath Steep
+3339: Skylake Hinterlands
+3340: Thunderrock Ascent
+3341: Thunderrock Upland
+3342: Murdergulch Trail
+3343: Razorrock Chasm
+3344: Razorrock Verge
+3345: Razorrock Bank
+3346: Highstone Mound
+3347: Highstone Plateau
+3348: Battlebrae Grassland
+3349: Battlebrae Meadow
+3350: Windgrass Terrace
+3351: Gravemound Knoll
+3352: Gravemound Cliffs
+3353: Thunderrock Draw
+3354: Murdergulch Divide
+3355: Murdergulch Ravine
+3356: Razorrock Gulch
+3357: Highstone Loch
+3358: Stonemouth Southbluff
+3359: Redtree Enclave
+4000-HellDen: Antiquarian's Den
+4000: Fort Sterling
+4001: Bank of Fort Sterling
+4002: Fort Sterling Market
+4006: Mountain Cross
+4201: Pen Garn
+4202: Bryn Gorge
+4203: Crose Gorge
+4204: Pen Kerrig
+4205: Cairn Gorm
+4206: Tharcal Fissure
+4207: Pen Gent
+4208: Mawar Gorge
+4209: Cairn Darg
+4210: Gwan Gorge
+4211: Creag Garr
+4212: Cairn Glascore
+4213: Cairn Camain
+4214: Cairn Fidair
+4215: Malag Crevasse
+4216: Creag Morr
+4217: Pen Fenair
+4218: Cairn Drain
+4219: Caulder Fissure
+4220: Cairn Cloch
+4221: Creag Dhor
+4222: Creag Meagir
+4223: Domhain Chasm
+4249: Pen Uchaf
+4300: Arthur's Rest
+4301: Fort Sterling Portal
+4302: 4302
+4303: 4303
+4304: 4304
+4305: Whitebank Descent
+4306: Frostpeak Vista
+4307: Everwinter Crossing
+4308: Whitebank Stream
+4309: Whitebank Shore
+4310: Everwinter Shores
+4311: Whitebank Cross
+4312: Glacierfall Passage
+4313: Floatshoal Floe
+4314: Avalanche Ravine
+4315: Munten Rise
+4316: Frostbite Chasm
+4317: Whitepeak Ascent
+4318: Iceburn Firth
+4319: Flammog Fork
+4320: Frostseep Ravine
+4321: Everwinter Reach
+4322: Everwinter Peak
+4323: Everwinter Plain
+4324: Frostpeak Ascent
+4325: Everwinter Gorge
+4326: Whitebank Wall
+4327: Floatshoal Fissure
+4328: Iceburn Peaks
+4329: Glacierfall Canyon
+4330: Flammog Valley
+4331: Munten Tundra
+4332: Glacierbreak Summit
+4333: Firesink Caldera
+4334: Whitecliff Peak
+4335: Frostbite Mountain
+4336: Frostspring Passage
+4337: Everwinter Passage
+4338: Whitebank Ridge
+4339: Floatshoal Bight
+4340: Everwinter Expanse
+4341: Everwinter Gap
+4342: Iceburn Cliffs
+4343: Glacierfall Cross
+4344: Glacierfall Valley
+4345: Munten Fell
+4346: Iceburn Tundra
+4347: Frostseep Crevasse
+4348: Whitepeak Spring
+4349: Firesink Trench
+4350: Whitecliff Expanse
+4351: Frostspring Volcano
+4352: Whitewall Ridge
+4353: Everwinter Incline
+4354: Flammog Desolation
+4355: Glacierfall Pass
+4356: Glacierfall Fissure
+4357: Whitepeak Tundra
+4358: Avalanche Incline
+4359: Whitewall Pass
+5000: Brecilien
+5001: Brecilien
+5002: Brecilien Bank
+5003: Brecilien Market
+5100: Brecilien Weald
+5101: Brecilien Copse
+5102: Brecilien Grove
+5103: Brecilien Thicket
+BLACKBANK-0307: Smuggler's Den
+BLACKBANK-0320: Smuggler's Den
+BLACKBANK-0321: Smuggler's Den
+BLACKBANK-0341: Smuggler's Den
+BLACKBANK-0344: Smuggler's Den
+BLACKBANK-0349: Smuggler's Den
+BLACKBANK-0353: Smuggler's Den
+BLACKBANK-1312: Smuggler's Den
+BLACKBANK-1323: Smuggler's Den
+BLACKBANK-1339: Smuggler's Den
+BLACKBANK-1342: Smuggler's Den
+BLACKBANK-1343: Smuggler's Den
+BLACKBANK-1348: Smuggler's Den
+BLACKBANK-1359: Smuggler's Den
+BLACKBANK-2308: Smuggler's Den
+BLACKBANK-2310: Smuggler's Den
+BLACKBANK-2311: Smuggler's Den
+BLACKBANK-2333: Smuggler's Den
+BLACKBANK-2336: Smuggler's Den
+BLACKBANK-2342: Smuggler's Den
+BLACKBANK-2344: Smuggler's Den
+BLACKBANK-2347: Smuggler's Den
+BLACKBANK-2348: Smuggler's Den
+BLACKBANK-3306: Smuggler's Den
+BLACKBANK-3344: Smuggler's Den
+BLACKBANK-3345: Smuggler's Den
+BLACKBANK-3351: Smuggler's Den
+BLACKBANK-3355: Smuggler's Den
+BLACKBANK-3357: Smuggler's Den
+BLACKBANK-4313: Smuggler's Den
+BLACKBANK-4318: Smuggler's Den
+BLACKBANK-4322: Smuggler's Den
+BLACKBANK-4345: Smuggler's Den
+BLACKBANK-4351: Smuggler's Den
+BLACKBANK-4357: Smuggler's Den

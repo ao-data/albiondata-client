@@ -97,3 +97,21 @@ func TestGetStatus_ReflectsAllSetters(t *testing.T) {
 		t.Fatalf("GetStatus() = %+v, want %+v", got, want)
 	}
 }
+
+func TestSetPlayerName_EmitsOnChange(t *testing.T) {
+	resetStatusForTest()
+
+	var got []Status
+	OnStatusChange(func(s Status) { got = append(got, s) })
+
+	SetPlayerName("Stanx")
+	SetPlayerName("Stanx") // no change, no emit
+	SetPlayerName("Other")
+
+	if len(got) != 2 {
+		t.Fatalf("expected 2 emits, got %d: %+v", len(got), got)
+	}
+	if got[0].PlayerName != "Stanx" || got[1].PlayerName != "Other" {
+		t.Fatalf("unexpected emitted statuses: %+v", got)
+	}
+}

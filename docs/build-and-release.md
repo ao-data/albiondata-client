@@ -26,7 +26,7 @@ make run              # go run the client directly (scripts/run.sh)
 make frontend         # npm ci && npm run build in frontend/
 make fmt              # goimports -w across the repo (vendor/-safe, see below)
 make validate-fmt     # goimports -l, non-zero exit if anything's unformatted
-make build-windows    # cross-compiles from any OS; needs nsis, go-winres
+make build-windows    # cross-compiles on Debian/Ubuntu (installs nsis with apt-get); for other OSes see README.md
 make build-linux      # native on Linux; needs libpcap-dev, patchelf, gtk4/webkitgtk-6.0 dev headers
 make build-darwin     # native on macOS; forces amd64 (see below), needs libpcap headers (Xcode CLT)
 

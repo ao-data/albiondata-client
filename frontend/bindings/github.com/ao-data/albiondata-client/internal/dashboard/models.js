@@ -126,10 +126,24 @@ export class Status {
         }
         if (!("EncryptionStatus" in $$source)) {
             /**
+             * EncryptionStatus is "" (unknown - nothing observed yet this
+             * session), "encrypted" (a market data response came back
+             * encrypted), or "clear" (a market data response came back and
+             * decoded normally). See client/albion_state.go's
+             * ShouldNotifyMarketDataEncrypted for how "encrypted" is decided.
              * @member
              * @type {string}
              */
             this["EncryptionStatus"] = "";
+        }
+        if (!("PlayerName" in $$source)) {
+            /**
+             * PlayerName is the logged-in character's name, or "" until a join
+             * packet has told us who is playing.
+             * @member
+             * @type {string}
+             */
+            this["PlayerName"] = "";
         }
 
         Object.assign(this, $$source);

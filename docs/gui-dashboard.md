@@ -15,7 +15,7 @@ UI displays. It has no dependency on Wails - it's a plain state-holder
 package that the rest of the client calls into:
 
 - `status.go` - `Status` struct (version, update-available, capture
-  running/error, server ID, ingest URL, driver warning) plus
+  running/error, server ID, ingest URL, driver warning, player name) plus
   `SetVersionInfo`/`SetCaptureRunning`/etc. setters. Every setter
   follows the same pattern: lock, compute the new value, compare to the
   old one, unlock, and only invoke the registered `OnStatusChange`
@@ -47,8 +47,9 @@ Svelte 5 (runes), Vite. Structure:
 - `App.svelte` - top-level layout, owns the design token CSS variables
   (`--bg`, `--blue`, `--font-display`, etc. in its `<style>` block).
   Reuse these tokens for anything new; don't invent colors ad hoc.
-- `lib/Sidebar.svelte` - left column: status badge, Server/Version
-  fields, resizable width (drag handle, persisted to `localStorage`),
+- `lib/Sidebar.svelte` - left column: status pills (capture,
+  encryption, player - green when good, red when there's a problem or
+  the player isn't known yet), Server/Version fields, resizable width (drag handle, persisted to `localStorage`),
   the driver-warning banner (see windows-capture-pcap.md), counters
   underneath.
 - `lib/CountersPanel.svelte` - the counters, as a vertical label/value
@@ -124,13 +125,14 @@ per-OS-per-arch design.
 - `internal/winstate` (cross-platform) - window position/size
   persistence to `os.UserConfigDir()/albiondata-client/window.json`,
   debounced 500ms after move/resize.
-- Tray double-click (`albiondata-client.go`, `setupTray`) is hand-rolled
-  via `tray.OnClick` + a 400ms timer, not `tray.OnDoubleClick`. Wails
-  v3's macOS systray backend never wires up a native double-click
-  handler (only the Windows backend does - check
-  `vendor/.../wails/v3/pkg/application/systemtray_*.go`'s
-  `doubleClickHandler` if this ever needs revisiting after a Wails
-  upgrade), and a tray icon with a menu attached shows that menu on the
-  very first mouse-down when no click handler is registered at all -
-  registering `OnClick` suppresses that, then the single/double click
-  disambiguation is done by hand.
+- Tray clicks (`albiondata-client.go`, `setupTray`): double-click opens
+  the dashboard, a single left-click does nothing, right-click shows the
+  menu. Needs Wails v3.0.0 or
+  newer: on macOS 27, `[NSApp currentEvent]` no longer reports tray
+  left-clicks as mouse-downs, and v3.0.0-beta.5 dropped them
+  ([wailsapp/wails#6147](https://github.com/wailsapp/wails/issues/6147)).
+  Clicks posted from inside the process don't reproduce that, so test
+  tray changes with real ones. `internal/doubleclick` spots the second
+  click by comparing times. Don't make a single click act after a delay
+  instead: an earlier version opened the menu after 400ms, which
+  swallowed the second click of slower double-clicks.

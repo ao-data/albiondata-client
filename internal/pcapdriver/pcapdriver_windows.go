@@ -65,10 +65,20 @@ func decide(npcapPresent, npcapAdminOnly, winPcapPresent, processElevated bool) 
 
 // npcapState reports whether Npcap is installed and, if so, whether it
 // was installed restricted to Administrators only (its "AdminOnly"
-// registry value). Checks the WOW6432Node fallback too since this
-// process may be running 32-bit under WOW64 on 64-bit Windows, same as
-// Npcap's own installer.
+// registry value). Ground truth for "installed" is the driver service
+// registration (SYSTEM\CurrentControlSet\Services\npcap), not the
+// SOFTWARE\Npcap uninstall-info key alone - Npcap's uninstaller has
+// shipped versions that leave that key behind after a real uninstall
+// (nmap/npcap#47, nmap/npcap#610), which previously made this client
+// tell users their still-admin-only Npcap needed elevation on machines
+// where Npcap had actually been removed and only WinPcap remained.
 func npcapState() (present bool, adminOnly bool) {
+	if !npcapDriverRegistered() {
+		return false, false
+	}
+	// Checks the WOW6432Node fallback too since this process may be
+	// running 32-bit under WOW64 on 64-bit Windows, same as Npcap's own
+	// installer.
 	for _, path := range []string{`SOFTWARE\Npcap`, `SOFTWARE\WOW6432Node\Npcap`} {
 		k, err := registry.OpenKey(registry.LOCAL_MACHINE, path, registry.QUERY_VALUE)
 		if err != nil {
@@ -78,7 +88,22 @@ func npcapState() (present bool, adminOnly bool) {
 		k.Close()
 		return true, verr == nil && v != 0
 	}
-	return false, false
+	// Driver service is registered but the uninstall-info key is
+	// missing - treat as present, all-users mode (AdminOnly defaults to
+	// off when absent).
+	return true, false
+}
+
+// npcapDriverRegistered reports whether the Npcap kernel driver service
+// itself is registered, independent of the (occasionally stale)
+// SOFTWARE\Npcap uninstall-info key.
+func npcapDriverRegistered() bool {
+	k, err := registry.OpenKey(registry.LOCAL_MACHINE, `SYSTEM\CurrentControlSet\Services\npcap`, registry.QUERY_VALUE)
+	if err != nil {
+		return false
+	}
+	k.Close()
+	return true
 }
 
 // winPcapPresent reports whether the legacy WinPcap driver is installed,

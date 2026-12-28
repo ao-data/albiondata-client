@@ -28,7 +28,7 @@ jobs:
               update-windows-amd64.exe.gz
               albiondata-client-amd64-installer.exe
           - os: darwin
-            runner: macos-latest
+            runner: self-hosted
             artifacts: |
               albiondata-client
               update-darwin-amd64.gz

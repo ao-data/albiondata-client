@@ -22,6 +22,13 @@ This client monitors local network traffic, identifies UDP packets
 that contain relevant data for Albion Online, and ships the information
 off to a central NATS server that anyone can subscribe to.
 
+The client also creates a random ID for your install and sends it with uploads
+to the Albion Online Data Project's own servers, so that abusive data can be
+traced to one client and ignored. It isn't derived from your computer, account
+or character. It is stored in a file named `albiondata-client-id`, next to the
+client or in your user config directory (on Windows, normally both). Delete
+every copy to get a new ID.
+
 It runs as a desktop app with a tray icon. The dashboard shows whether the
 client is capturing, which player and server it has detected, how much data it
 has uploaded, and a live log. Closing the window only hides it; reopen or quit

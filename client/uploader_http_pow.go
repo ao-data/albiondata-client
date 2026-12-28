@@ -6,6 +6,7 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io/ioutil"
 	"net/http"
@@ -48,11 +49,29 @@ func newHTTPUploaderPow(url string) uploader {
 	url = strings.Replace(url, "https+pow", "https", -1)
 	url = strings.Replace(url, "http+pow", "http", -1)
 
-	return &httpUploaderPow{
+	u := &httpUploaderPow{
 		baseURL:      url,
 		client:       &http.Client{Transport: &http.Transport{}, Timeout: httpUploadTimeout},
 		sendClientID: acceptsClientID(url),
 	}
+	if u.sendClientID {
+		u.client.CheckRedirect = keepClientIDOnAllowedServers
+	}
+	return u
+}
+
+// keepClientIDOnAllowedServers stops an upload from being redirected to a
+// server that must not receive the client ID. A redirect that is still a POST
+// carries the original body, including the ID.
+func keepClientIDOnAllowedServers(req *http.Request, via []*http.Request) error {
+	if req.Method == http.MethodPost && !acceptsClientID(req.URL.String()) {
+		return http.ErrUseLastResponse
+	}
+	// Setting CheckRedirect replaces Go's own limit, so apply the same one.
+	if len(via) >= 10 {
+		return errors.New("stopped after 10 redirects")
+	}
+	return nil
 }
 
 // acceptsClientID reports whether baseURL is one of the Albion Online Data

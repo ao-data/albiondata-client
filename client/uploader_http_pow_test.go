@@ -1,10 +1,13 @@
 package client
 
 import (
+	"context"
 	"io"
+	"net"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
+	"sync/atomic"
 	"testing"
 )
 
@@ -93,6 +96,53 @@ func TestSendToIngest_ClientID(t *testing.T) {
 			}
 			if form.Get("client_id") != tt.want || form.Has("client_id") != (tt.want != "") {
 				t.Errorf("client_id = %q, want %q", form["client_id"], tt.want)
+			}
+		})
+	}
+}
+
+// Go sends the POST body again on a 307 or 308, so without a check an allowed
+// server could redirect the client ID to one that must not receive it.
+func TestSendToIngest_DoesNotRedirectClientIDToOtherServers(t *testing.T) {
+	original := getClientID
+	getClientID = func() string { return "11111111-1111-4111-8111-111111111111" }
+	t.Cleanup(func() { getClientID = original })
+
+	for _, status := range []int{http.StatusTemporaryRedirect, http.StatusPermanentRedirect} {
+		t.Run(http.StatusText(status), func(t *testing.T) {
+			var otherRequests atomic.Int32
+			other := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				otherRequests.Add(1)
+			}))
+			defer other.Close()
+
+			var posts atomic.Int32
+			allowed := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				if r.Method == http.MethodGet {
+					io.WriteString(w, `{"key":"k","wanted":"0"}`)
+					return
+				}
+				posts.Add(1)
+				http.Redirect(w, r, other.URL, status)
+			}))
+			defer allowed.Close()
+
+			u := newHTTPUploaderPow("http+pow://west.aodp.local:3000").(*httpUploaderPow)
+			u.client.Transport = &http.Transport{
+				DialContext: func(ctx context.Context, network, addr string) (net.Conn, error) {
+					if addr == "west.aodp.local:3000" {
+						addr = allowed.Listener.Addr().String()
+					}
+					return (&net.Dialer{}).DialContext(ctx, network, addr)
+				},
+			}
+			u.sendToIngest([]byte("{}"), "topic", &albionState{}, "ident")
+
+			if posts.Load() != 1 {
+				t.Fatalf("allowed server received %d POSTs, want 1", posts.Load())
+			}
+			if otherRequests.Load() != 0 {
+				t.Fatal("the upload was redirected to a server that must not receive the client ID")
 			}
 		})
 	}

@@ -14,12 +14,18 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/ao-data/albiondata-client/internal/clientid"
 	"github.com/ao-data/albiondata-client/log"
 )
 
+// getClientID is a seam for tests; production code always uses
+// clientid.Get.
+var getClientID = clientid.Get
+
 type httpUploaderPow struct {
-	baseURL string
-	client  *http.Client
+	baseURL      string
+	client       *http.Client
+	sendClientID bool
 }
 
 type Pow struct {
@@ -43,9 +49,29 @@ func newHTTPUploaderPow(url string) uploader {
 	url = strings.Replace(url, "http+pow", "http", -1)
 
 	return &httpUploaderPow{
-		baseURL: url,
-		client:  &http.Client{Transport: &http.Transport{}, Timeout: httpUploadTimeout},
+		baseURL:      url,
+		client:       &http.Client{Transport: &http.Transport{}, Timeout: httpUploadTimeout},
+		sendClientID: acceptsClientID(url),
 	}
+}
+
+// acceptsClientID reports whether baseURL is one of the Albion Online Data
+// Project's own servers. Anyone who knows a client's ID can upload as that
+// client, so it must not reach other servers or be sent unencrypted.
+func acceptsClientID(baseURL string) bool {
+	u, err := url.Parse(baseURL)
+	if err != nil {
+		return false
+	}
+
+	// Local development server
+	if u.Scheme == "http" && u.Host == "west.aodp.local:3000" {
+		return true
+	}
+
+	host := strings.ToLower(u.Hostname())
+	return u.Scheme == "https" &&
+		(host == "albion-online-data.com" || strings.HasSuffix(host, ".albion-online-data.com"))
 }
 
 func (u *httpUploaderPow) getPow(target interface{}) {
@@ -87,6 +113,11 @@ func (u *httpUploaderPow) uploadWithPow(pow Pow, solution string, natsmsg []byte
 		"serverid":   {strconv.Itoa(serverid)},
 		"natsmsg":    {string(natsmsg)},
 		"identifier": {string(identifier)},
+	}
+	if u.sendClientID {
+		if id := getClientID(); id != "" {
+			data.Set("client_id", id)
+		}
 	}
 	req, _ := http.NewRequest("POST", fullURL, strings.NewReader(data.Encode()))
 	req.Header.Add("User-Agent", fmt.Sprintf("albiondata-client/%v", version))

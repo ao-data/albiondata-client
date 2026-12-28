@@ -15,6 +15,7 @@ import (
 	"github.com/ao-data/albiondata-client/internal/console"
 	"github.com/ao-data/albiondata-client/internal/dashboard"
 	"github.com/ao-data/albiondata-client/internal/dockicon"
+	"github.com/ao-data/albiondata-client/internal/doubleclick"
 	"github.com/ao-data/albiondata-client/internal/pcapdriver"
 	"github.com/ao-data/albiondata-client/internal/winstate"
 	"github.com/ao-data/albiondata-client/log"
@@ -283,11 +284,11 @@ func setupTray(app *application.App, dashboardWindow *application.WebviewWindow)
 	// that's nearly invisible against the menu bar.
 	tray.SetIcon(icon.TrayPNG)
 
-	// Left-clicking the tray icon opens the dashboard; right-clicking shows
-	// the menu (Wails' default when a menu is set). Opening on the first
-	// click, rather than telling single and double clicks apart with a
-	// timer, means a double-click works however slowly it is made.
-	tray.OnClick(showDashboardWindow)
+	// Double-clicking the tray icon opens the dashboard, a single left-click
+	// does nothing, and right-clicking shows the menu (Wails' default when a
+	// menu is set). OnDoubleClick isn't used because Wails only calls it on
+	// Windows.
+	tray.OnClick(doubleclick.Handler(showDashboardWindow))
 
 	menu := app.NewMenu()
 	menu.Add("Open Dashboard").OnClick(func(ctx *application.Context) {

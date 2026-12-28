@@ -45,7 +45,9 @@ func (op operationAuctionGetOffersResponse) Process(state *albionState) {
 		var marketOrder map[string]interface{}
 		err2 := json.Unmarshal([]byte(v), &marketOrder)
 		if err2 != nil {
-			log.Fatal(err2)
+			log.Errorf("Ignoring response of %d market orders, an entry is not valid JSON: %v", len(op.MarketOrders), err2)
+			log.Debugf("Invalid market order starts with: %.40q", v)
+			return
 		}
 
 		// Pull the location

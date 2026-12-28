@@ -398,8 +398,11 @@ func (p *PhotonParser) dispatchResponse(data []byte) {
 		case []string:
 			// Albion embeds market-order data as a typed string array in the
 			// position where the debug message would normally be.
-			// Surface it as params[0] so the listener can identify and route it.
-			params := map[byte]interface{}{0: v}
+			// Surface it as params[0], keeping the parameter table that follows:
+			// it holds the real operation code (253), which the listener needs
+			// because market responses aren't the only ones shaped like this.
+			params := readParameterTable(buf)
+			params[0] = v
 			if p.OnResponse != nil {
 				p.OnResponse(opCode, returnCode, "", params)
 			}

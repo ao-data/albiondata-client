@@ -246,9 +246,15 @@ func (l *listener) onResponse(opCode byte, returnCode int16, _ string, params ma
 		params[253] = uint16(opCode)
 	}
 
-	// Market order data arrives as params[0]=[]string (set by dispatchResponse in parser).
+	// Market order data arrives as params[0]=[]string (set by dispatchResponse
+	// in parser). Buy and sell orders share one handler; other operations that
+	// also return a string array must keep their own code.
 	if _, ok := params[0].([]string); ok {
-		params[253] = uint16(opAuctionGetOffers)
+		code, _ := resolveOperationCode(params)
+		switch OperationType(code) {
+		case opAuctionGetRequests, opAuctionBuyOffer:
+			params[253] = uint16(opAuctionGetOffers)
+		}
 	}
 
 	if returnCode != 0 {

@@ -62,3 +62,46 @@ func TestPendingSegments_RejectsOversizedTotalLength(t *testing.T) {
 		t.Fatalf("pendingSegments has %d entries, want 0 for an oversized totalLen", len(parser.pendingSegments))
 	}
 }
+
+// TestStringArrayResponse_KeepsParameterTable verifies that a response
+// carrying a string array where the debug message would normally be still
+// surfaces the parameter table after it. That table holds the real
+// operation code (253), which is the only way the listener can tell market
+// orders apart from other responses of the same shape.
+func TestStringArrayResponse_KeepsParameterTable(t *testing.T) {
+	msg := []byte{
+		1,    // Photon opCode
+		0, 0, // return code
+		typeArray | typeString, 2, // string array with 2 entries
+		2, '{', '}',
+		4, 'B', 'x', 'y', 'z',
+		1,                     // parameter table with 1 entry
+		253, typeShort, 89, 0, // 253 = 89, little-endian
+	}
+
+	cmdHdr := make([]byte, commandHeaderLength)
+	cmdHdr[0] = cmdSendReliable
+	binary.BigEndian.PutUint32(cmdHdr[4:], uint32(commandHeaderLength+2+len(msg)))
+
+	pkt := []byte{0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0}
+	pkt = append(pkt, cmdHdr...)
+	pkt = append(pkt, 0, MsgResponse) // signal byte, message type
+	pkt = append(pkt, msg...)
+
+	var got map[byte]interface{}
+	parser := NewPhotonParser(nil, func(_ byte, _ int16, _ string, params map[byte]interface{}) {
+		got = params
+	}, nil)
+	parser.ReceivePacket(pkt)
+
+	if got == nil {
+		t.Fatal("OnResponse was not called")
+	}
+	arr, ok := got[0].([]string)
+	if !ok || len(arr) != 2 || arr[0] != "{}" || arr[1] != "Bxyz" {
+		t.Errorf("params[0] = %#v, want the string array", got[0])
+	}
+	if code, ok := got[253].(int16); !ok || code != 89 {
+		t.Errorf("params[253] = %#v, want int16(89)", got[253])
+	}
+}

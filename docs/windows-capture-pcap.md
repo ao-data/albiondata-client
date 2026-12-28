@@ -44,11 +44,11 @@ links against - same `wpcap.dll` export surface.
 
 `Check()` (real implementation in `pcapdriver_windows.go`, no-op stub
 in `pcapdriver_other.go` for every other OS) reads three things -
-Npcap's registry key and its `AdminOnly` DWORD, legacy WinPcap's
-registry key, and whether this process is running elevated - and
-`decide()` (a separate pure function, specifically so it's unit
-testable without touching real registry state - see
-`pcapdriver_windows_test.go`) turns that into one of four outcomes:
+Npcap's driver state, legacy WinPcap's registry key, and whether this
+process is running elevated - and `decide()` (a separate pure function,
+specifically so it's unit testable without touching real registry
+state - see `pcapdriver_windows_test.go`) turns that into one of four
+outcomes:
 
 1. Npcap present, all-users mode -> no warning.
 2. Npcap present, admin-only mode, process elevated -> no warning
@@ -60,6 +60,19 @@ testable without touching real registry state - see
    an npcap.com `HelpURL`. Message text distinguishes "only outdated
    WinPcap was detected" from "nothing at all is installed" - they're
    different problems for the user to reason about.
+
+"Npcap present" is decided by `npcapDriverRegistered()` checking the
+driver service key (`SYSTEM\CurrentControlSet\Services\npcap`), not by
+the `SOFTWARE\Npcap` uninstall-info key alone - Npcap's own uninstaller
+has shipped versions that leave that key (and its `AdminOnly` DWORD)
+behind after a genuine uninstall ([nmap/npcap#47](https://github.com/nmap/npcap/issues/47),
+[nmap/npcap#610](https://github.com/nmap/npcap/issues/610)). Trusting
+that key alone used to mean a user who'd removed Npcap and gone back to
+WinPcap got told "Npcap is installed in admin-only mode, restart as
+Administrator" - actively wrong, since Npcap wasn't providing capture
+at all. Only once the driver service confirms Npcap is actually
+present does the code read `AdminOnly` from the uninstall-info key
+(falling back to WOW6432Node, same as before).
 
 The all-users-vs-admin-only tradeoff is stated to the user explicitly
 rather than picked silently: all-users lets this client capture without

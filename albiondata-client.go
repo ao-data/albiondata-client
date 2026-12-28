@@ -283,41 +283,11 @@ func setupTray(app *application.App, dashboardWindow *application.WebviewWindow)
 	// that's nearly invisible against the menu bar.
 	tray.SetIcon(icon.TrayPNG)
 
-	// Double-clicking the tray icon opens the dashboard. This is done by
-	// hand rather than via tray.OnDoubleClick: Wails v3's macOS systray
-	// backend never wires that handler up at all (only Windows does), and
-	// on macOS a tray icon with a menu attached shows that menu on the
-	// very first mouse-down whenever no click handler is registered -
-	// which consumes the click before a second one can ever be seen as a
-	// double-click. Registering our own OnClick suppresses that
-	// auto-show-on-first-click behavior, so we do the single/double-click
-	// disambiguation ourselves: a click starts a short timer that opens
-	// the menu if nothing follows, or is cancelled and treated as a
-	// double-click if a second one arrives first.
-	const trayDoubleClickWindow = 400 * time.Millisecond
-	var (
-		trayClickMu      sync.Mutex
-		trayPendingClick *time.Timer
-	)
-	tray.OnClick(func() {
-		trayClickMu.Lock()
-		defer trayClickMu.Unlock()
-
-		if trayPendingClick != nil {
-			trayPendingClick.Stop()
-			trayPendingClick = nil
-			dashboardWindow.Show()
-			dashboardWindow.Focus()
-			return
-		}
-
-		trayPendingClick = time.AfterFunc(trayDoubleClickWindow, func() {
-			trayClickMu.Lock()
-			trayPendingClick = nil
-			trayClickMu.Unlock()
-			tray.ShowMenu()
-		})
-	})
+	// Left-clicking the tray icon opens the dashboard; right-clicking shows
+	// the menu (Wails' default when a menu is set). Opening on the first
+	// click, rather than telling single and double clicks apart with a
+	// timer, means a double-click works however slowly it is made.
+	tray.OnClick(showDashboardWindow)
 
 	menu := app.NewMenu()
 	menu.Add("Open Dashboard").OnClick(func(ctx *application.Context) {

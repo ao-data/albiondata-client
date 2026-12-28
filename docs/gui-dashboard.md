@@ -125,13 +125,12 @@ per-OS-per-arch design.
 - `internal/winstate` (cross-platform) - window position/size
   persistence to `os.UserConfigDir()/albiondata-client/window.json`,
   debounced 500ms after move/resize.
-- Tray double-click (`albiondata-client.go`, `setupTray`) is hand-rolled
-  via `tray.OnClick` + a 400ms timer, not `tray.OnDoubleClick`. Wails
-  v3's macOS systray backend never wires up a native double-click
-  handler (only the Windows backend does - check
-  `vendor/.../wails/v3/pkg/application/systemtray_*.go`'s
-  `doubleClickHandler` if this ever needs revisiting after a Wails
-  upgrade), and a tray icon with a menu attached shows that menu on the
-  very first mouse-down when no click handler is registered at all -
-  registering `OnClick` suppresses that, then the single/double click
-  disambiguation is done by hand.
+- Tray clicks (`albiondata-client.go`, `setupTray`): left-click opens
+  the dashboard, right-click shows the menu. Needs Wails v3.0.0 or
+  newer: on macOS 27, `[NSApp currentEvent]` no longer reports tray
+  left-clicks as mouse-downs, and v3.0.0-beta.5 dropped them
+  ([wailsapp/wails#6147](https://github.com/wailsapp/wails/issues/6147)).
+  Clicks posted from inside the process don't reproduce that, so test
+  tray changes with real ones. Single and double clicks used to be told
+  apart with a 400ms timer, but macOS allows 500ms by default, so slower
+  double-clicks opened the menu; opening on the first click avoids it.
